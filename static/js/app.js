@@ -25,7 +25,6 @@
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
     star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.9-5.2 2.9 1-5.9L3.5 9.7l5.9-.8z"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/>',
-    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 7.1 5a1.6 1.6 0 0 0 1.8 0L20 7"/>',
     arrow: '<path d="M7 17 17 7"/><path d="M9 7h8v8"/>',
     chevron: '<path d="M6 9l6 6 6-6"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -87,7 +86,6 @@
   document.getElementById('favIcon').innerHTML = svg('star');
   document.getElementById('recentIcon').innerHTML = svg('clock');
   document.getElementById('emptyIcon').innerHTML = svg('empty');
-  document.getElementById('mailIcon').innerHTML = svg('mail');
 
   var mailLink = document.getElementById('mailLink');
   if (mailLink) {

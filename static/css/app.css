@@ -727,18 +727,19 @@ mark {
 }
 .footer-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 .footer .foot-note { color: var(--faint); }
+/* 微信号：微信图标 + 账号整体跟随文字，不被拆到两行 */
+.footer .wx-id { white-space: nowrap; }
+.footer .wx-id svg { width: 16px; height: 13px; display: inline-block; vertical-align: -1.5px; margin-right: 2px; }
+/* 与微信号图标同一套线条；整段「信封 + contact me」是页脚文字流里的一组，共用基线 */
 .footer a.mail {
-  width: 22px;
-  height: 22px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--line);
+  display: inline;
+  white-space: nowrap;
   color: var(--muted);
-  transition: color .2s, border-color .2s, background .2s;
+  margin-left: 10px;
+  transition: color .2s;
 }
-.footer a.mail:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.45); background: rgba(var(--accent-rgb), 0.08); }
-.footer a.mail svg { width: 12px; height: 12px; }
+.footer a.mail:hover { color: var(--accent); }
+.footer a.mail svg { width: 15px; height: 12px; display: inline-block; vertical-align: -1px; margin-right: 3px; }
 
 /* ---------- 响应式：平板 ---------- */
 @media (max-width: 900px) {
