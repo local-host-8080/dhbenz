@@ -1,3 +1,5 @@
+/* 导航数据：新增入口只需在对应分类的 links 里追加 { n: '名称', u: '链接' }
+   分类字段：id（锚点）、name（标题）、desc（副标题）、hue（主题色）、icon（图标名）、links */
 window.NAV_DATA = [
   {
     id: 'sales',
@@ -194,6 +196,7 @@ window.NAV_DATA = [
   }
 ];
 
+/* 搜索引擎：url 为关键词前缀，脚本会拼上 encodeURIComponent(关键词) */
 window.SEARCH_ENGINES = [
   { id: 'baidu', name: '百度', url: 'https://www.baidu.com/s?wd=' },
   { id: 'bing', name: '必应', url: 'https://cn.bing.com/search?q=' },

@@ -1,3 +1,9 @@
+/* ============================================================
+   网址导航 — 样式
+   浅色 / 深色双主题，颜色统一用 rgba 变量，兼容较旧的 Chrome / Edge
+   ============================================================ */
+
+/* ---------- 设计变量 ---------- */
 :root {
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
           "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
@@ -33,6 +39,7 @@
   --topbar-h: 68px;
 }
 
+/* ---------- 深色主题变量 ---------- */
 html[data-theme="dark"] {
   --bg: #080b12;
   --surface: rgba(20, 25, 36, 0.66);
@@ -58,6 +65,7 @@ html[data-theme="dark"] {
   --shadow-accent: 0 14px 30px -16px rgba(107, 147, 255, 0.5);
 }
 
+/* ---------- 基础重置 ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -87,6 +95,7 @@ input, select { font: inherit; color: inherit; }
   border-radius: 6px;
 }
 
+/* ---------- 背景装饰（光晕 + 细网格，纯 CSS 无图片） ---------- */
 body::before {
   content: "";
   position: fixed;
@@ -114,6 +123,7 @@ body::after {
   mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 10%, transparent 78%);
 }
 
+/* ---------- 布局容器 ---------- */
 .wrap {
   width: 100%;
   max-width: var(--wrap);
@@ -122,6 +132,7 @@ body::after {
   padding-right: 28px;
 }
 
+/* ---------- 顶栏 ---------- */
 .topbar {
   position: sticky;
   top: 0;
@@ -140,40 +151,59 @@ body::after {
   gap: 16px;
 }
 
-.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+/* ---------- 品牌：白底车形图标 + 可点击复制的域名字标 ---------- */
+.brand { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   flex: none;
-  border-radius: 12px;
   display: grid;
   place-items: center;
-  color: #fff;
-  background: linear-gradient(150deg, #2f6bff, #00b8a9 88%);
-  box-shadow: 0 8px 18px -8px rgba(47, 107, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: none;
 }
-.brand-mark .mono {
-  font-size: 15.5px;
-  font-weight: 800;
-  letter-spacing: -0.7px;
-  line-height: 1;
-  transform: translateY(-0.5px);
+.brand-mark svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+  transition: transform .22s ease, filter .22s ease;
 }
+.brand-mark:hover svg { transform: translateY(-1px) scale(1.04); }
+/* 深色顶栏下适当提亮，避免蓝色发闷 */
+html[data-theme="dark"] .brand-mark svg { filter: brightness(1.12) saturate(1.05); }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-domain {
-  display: flex;
-  align-items: baseline;
-  font-size: 16px;
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.3;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1px;
   color: var(--text);
+  cursor: pointer;
+  -webkit-user-select: text;
+  user-select: text;
 }
 .brand-domain .b-dh { color: var(--accent); font-weight: 750; transition: color .2s; }
 .brand-domain .b-sep { color: inherit; font-weight: 500; }
-.brand:hover .brand-domain .b-dh { color: var(--accent-2); }
-.brand-text small { font-size: 10.5px; color: var(--muted); letter-spacing: 1.6px; }
+.brand-domain:hover .b-dh { color: var(--accent-2); }
+/* 复制后的短暂提示，插在域名后面，不改变布局高度 */
+.brand-domain.copied::after {
+  content: "已复制";
+  flex: none;
+  align-self: center;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-2);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.brand-text small { font-size: 9.5px; color: var(--muted); letter-spacing: 1.5px; }
 
 .topbar-right { display: flex; align-items: center; gap: 10px; }
 
@@ -207,6 +237,7 @@ body::after {
 html[data-theme="light"] .i-moon { display: none; }
 html[data-theme="dark"] .i-sun { display: none; }
 
+/* ---------- 主标题区 ---------- */
 .hero {
   padding-top: 34px;
   padding-bottom: 34px;
@@ -244,17 +275,15 @@ html[data-theme="dark"] .i-sun { display: none; }
   color: transparent;
 }
 
+/* ---------- 每日一言：取到内容后淡入，未取到不占视觉 ---------- */
 .hitokoto {
   margin: 16px auto 0;
   max-width: 760px;
   min-height: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 1px 2px;
   font-size: 13.5px;
+  line-height: 1.7;
   color: var(--muted);
+  text-align: center;
   opacity: 0;
   transition: opacity .6s ease;
 }
@@ -262,12 +291,14 @@ html[data-theme="dark"] .i-sun { display: none; }
 .hitokoto .quote { color: var(--faint); font-size: 15px; line-height: 1; }
 .hitokoto .h-txt { padding: 0 2px; }
 .hitokoto .h-from {
-  margin-left: 6px;
+  display: inline-block;
+  margin-left: 3px;
   font-size: 12px;
   color: var(--faint);
   white-space: nowrap;
 }
 
+/* ---------- 搜索栏 ---------- */
 .searchbar {
   margin: 30px auto 0;
   max-width: 780px;
@@ -366,6 +397,7 @@ html[data-theme="dark"] .i-sun { display: none; }
 }
 .hint .sep { color: var(--faint); }
 
+/* ---------- 联网搜索：内嵌在搜索栏内，有输入才出现 ---------- */
 .web-inline {
   flex: none;
   display: none;
@@ -385,6 +417,7 @@ html[data-theme="dark"] .i-sun { display: none; }
 .web-inline:hover { background: rgba(var(--accent-rgb), 0.15); border-color: rgba(var(--accent-rgb), 0.6); }
 .web-inline svg { width: 13px; height: 13px; flex: none; }
 
+/* ---------- 常用入口 / 最近访问 ---------- */
 .strips { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 8px; }
 
 .strip {
@@ -446,6 +479,7 @@ html[data-theme="dark"] .i-sun { display: none; }
   padding: 6px 0 2px;
 }
 
+/* ---------- 分类快捷导航 ---------- */
 .catnav {
   display: flex;
   flex-wrap: wrap;
@@ -475,6 +509,7 @@ html[data-theme="dark"] .i-sun { display: none; }
   box-shadow: 0 0 0 3px rgba(var(--h-rgb), 0.18);
 }
 
+/* ---------- 卡片网格：按屏宽自动分栏，行内等高对齐 ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(352px, 1fr));
@@ -482,9 +517,11 @@ html[data-theme="dark"] .i-sun { display: none; }
   align-items: stretch;
   padding-bottom: 56px;
 }
+/* 卡片拉满整行高度，入口在卡内均匀分布，避免底部大片空白 */
 .grid .card { display: flex; flex-direction: column; }
 .grid .card-body { flex: 1; align-content: space-evenly; }
 
+/* ---------- 全部入口标题行 ---------- */
 .grid-note {
   margin: 0;
   font-size: 12px;
@@ -515,9 +552,10 @@ html[data-theme="dark"] .i-sun { display: none; }
   background: linear-gradient(180deg, var(--accent), var(--accent-2));
 }
 
+/* ---------- 分类卡片 ---------- */
 .card {
-  --h: #2f6bff;
-  --h-rgb: 47, 107, 255;
+  --h: #2f6bff;            /* 分类主题色，由脚本按分类注入 */
+  --h-rgb: 47, 107, 255;   /* 同上，rgba 用法需要 rgb 分量 */
   border-radius: var(--r-lg);
   border: 1px solid var(--line);
   background: var(--surface-solid);
@@ -591,6 +629,7 @@ html[data-theme="dark"] .i-sun { display: none; }
 .grid.is-filtering .card-body { display: grid; }
 .grid.is-filtering .card-chevron { transform: rotate(0deg); }
 
+/* ---------- 入口条目（含收藏星标） ---------- */
 .link {
   position: relative;
   display: flex;
@@ -650,6 +689,7 @@ html[data-theme="dark"] .i-sun { display: none; }
 
 .link.is-hidden { display: none; }
 
+/* ---------- 搜索命中高亮 ---------- */
 mark {
   background: rgba(var(--star-rgb), 0.38);
   color: inherit;
@@ -657,6 +697,7 @@ mark {
   padding: 0 1px;
 }
 
+/* ---------- 空状态 ---------- */
 .empty {
   display: none;
   flex-direction: column;
@@ -687,6 +728,7 @@ mark {
   box-shadow: var(--shadow-accent);
 }
 
+/* ---------- 页脚 ---------- */
 .footer {
   border-top: 1px solid var(--line);
   padding: 26px 0 34px;
@@ -715,6 +757,7 @@ mark {
 .footer a.mail:hover { color: var(--accent); border-color: rgba(var(--accent-rgb), 0.45); background: rgba(var(--accent-rgb), 0.08); }
 .footer a.mail svg { width: 12px; height: 12px; }
 
+/* ---------- 响应式：平板 ---------- */
 @media (max-width: 900px) {
   .wrap { padding-left: 18px; padding-right: 18px; }
   .hero { padding-top: 28px; padding-bottom: 26px; }
@@ -723,6 +766,7 @@ mark {
   .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 }
 
+/* ---------- 响应式：手机（搜索栏改为两行网格） ---------- */
 @media (max-width: 720px) {
   :root { --topbar-h: 60px; }
   .clock { padding: 5px 10px; }
@@ -749,19 +793,22 @@ mark {
   .card-head { padding: 14px 14px 12px; }
 }
 
+/* ---------- 响应式：小屏手机 ---------- */
 @media (max-width: 420px) {
   .card-body { grid-template-columns: 1fr; }
   .hero h1 { font-size: 25px; }
-  .brand-domain { font-size: 13.5px; }
-  .brand-text small { font-size: 9.5px; letter-spacing: 1.2px; }
+  .brand-domain { font-size: 11px; }
+  .brand-text small { font-size: 9px; letter-spacing: 1.1px; }
 }
 
+/* ---------- 触摸设备：星标常显，不依赖鼠标悬停 ---------- */
 @media (hover: none) {
   .star { opacity: 0.55; }
   .star.on { opacity: 1; }
   .link a .go { display: none; }
 }
 
+/* ---------- 尊重系统「减少动态效果」设置 ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
