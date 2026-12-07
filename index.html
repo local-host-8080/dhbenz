@@ -88,8 +88,7 @@
     <form class="searchbar" id="searchForm" role="search">
       <span class="s-icon" id="searchIcon"></span>
       <input id="q" type="text" placeholder="搜索入口：OA / BI / OTR+ / 发票 …" autocomplete="off" spellcheck="false" aria-label="搜索入口">
-      <a class="web-inline" id="webLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="在搜索引擎中搜索"></a>
-      <select class="engine" id="engine" aria-label="选择搜索引擎"></select>
+      <select class="engine" id="engine" aria-label="选择搜索引擎" title="选择搜索引擎"></select>
       <button class="search-btn" type="submit">
         <span id="searchBtnIcon"></span>搜索
       </button>
@@ -99,6 +98,7 @@
       <kbd>/</kbd> 聚焦 <span class="sep">·</span>
       <kbd>↑</kbd><kbd>↓</kbd> 选择 <span class="sep">·</span>
       <kbd>Enter</kbd> 打开 <span class="sep">·</span>
+      <span class="hint-i"><kbd>Shift</kbd><kbd>Enter</kbd> 网页搜索</span> <span class="sep">·</span>
       <kbd>Esc</kbd> 清空 <span class="sep">·</span>
       点 ☆ 收藏常用
     </div>
@@ -138,7 +138,7 @@
     <span class="e-icon" id="emptyIcon"></span>
     <h3>没有找到匹配的入口</h3>
     <p id="emptyText">换个关键词试试，或直接使用搜索引擎。</p>
-    <button id="emptyBtn" type="button">在百度中搜索</button>
+    <button id="emptyBtn" type="button">用百度搜索</button>
   </div>
 </main>
 

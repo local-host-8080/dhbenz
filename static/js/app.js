@@ -155,12 +155,16 @@
       (now.getMonth() + 1) + '月' + now.getDate() + '日 ' + WH[now.getDay()] + '</span>';
 
     var greet;
-    if (h >= 5 && h < 9) greet = '早上好，愿你今天顺利';
-    else if (h < 12) greet = '上午好，开始高效的一天';
+    if (h < 5) greet = '夜深了，早点休息';
+    else if (h < 7) greet = '清晨好，新的一天开始了';
+    else if (h < 9) greet = '早上好，愿你今天顺利';
+    else if (h < 11) greet = '上午好，开始高效的一天';
+    else if (h < 12) greet = '快到中午了，再拿下几件事';
     else if (h < 14) greet = '中午好，记得稍作休息';
     else if (h < 18) greet = '下午好，继续加油';
+    else if (h < 19) greet = '傍晚好，今天辛苦了';
     else if (h < 23) greet = '晚上好，欢迎回来';
-    else greet = '夜深了，注意休息';
+    else greet = '夜深了，早点休息';
     greetEl.querySelector('.txt').textContent = greet;
   }
   tick();
@@ -233,7 +237,8 @@
   ENGINES.forEach(function (e) {
     var opt = document.createElement('option');
     opt.value = e.id;
-    opt.textContent = e.name;
+    // 下拉框本身就是「使用百度搜索」这一个模块，选项统一带「搜索」后缀
+    opt.textContent = e.name + '搜索';
     if (e.id === savedEngine) opt.selected = true;
     engineSelect.appendChild(opt);
   });
@@ -399,7 +404,6 @@
 
   /* ---------- 搜索与筛选 ---------- */
   var input = document.getElementById('q');
-  var webLink = document.getElementById('webLink');
   var empty = document.getElementById('empty');
   var emptyText = document.getElementById('emptyText');
   var emptyBtn = document.getElementById('emptyBtn');
@@ -457,15 +461,8 @@
     if (q) {
       var eng = currentEngine();
       var kq = qRaw.trim();
-      webLink.classList.add('show');
-      webLink.innerHTML = svg('search') + '<span class="wtxt">' + esc(eng.name) + '搜索</span>';
-      webLink.setAttribute('href', eng.url + encodeURIComponent(kq));
-      webLink.setAttribute('title', '在' + eng.name + '中搜索「' + kq + '」');
-      webLink.setAttribute('aria-label', '在' + eng.name + '中搜索「' + kq + '」');
       emptyText.textContent = '没有匹配「' + kq + '」的入口，试试换个关键词，或直接在搜索引擎中查找。';
-      emptyBtn.textContent = '在' + eng.name + '中搜索';
-    } else {
-      webLink.classList.remove('show');
+      emptyBtn.textContent = '用' + eng.name + '搜索';
     }
     return total;
   }
@@ -482,6 +479,8 @@
       ev.preventDefault();
       var q = input.value.trim();
       if (!q) { input.focus(); return; }
+      // Shift + Enter 跳过入口，直接用当前搜索引擎联网搜索
+      if (ev.shiftKey) { webSearch(q); return; }
       var list = visibleLinks();
       var target = selIndex >= 0 && list[selIndex] ? list[selIndex] : list[0];
       if (target) {
