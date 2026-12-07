@@ -1,329 +1,132 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>网址导航</title>
-    <meta name="keywords" content="网址导航,网站大全">
-    <meta name="description" content="给财富加一个O，给未来更多选择"/>
-    <link href="static/img/favicon.ico" rel="shortcut icon">
-    <link href="static/css/style.css" rel="stylesheet" type="text/css">
-	<link href="static/css/BGeffects.css" rel="stylesheet" type="text/css"/>
-	<script>
-		var _hmt = _hmt || [];
-		(function() {
-		  var hm = document.createElement("script");
-		  hm.src = "https://hm.baidu.com/hm.js?46bb57647c20df529318d9b0da5d25b5";
-		  var s = document.getElementsByTagName("script")[0]; 
-		  s.parentNode.insertBefore(hm, s);
-		})();
-	</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>网址导航</title>
+<meta name="keywords" content="网址导航,网站大全,常用网址,企业导航">
+<meta name="description" content="常用网址导航 —— 给财富加一个 O，给未来更多选择。">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
+<link rel="stylesheet" href="static/css/app.css">
+<script>
+  var _hmt = _hmt || [];
+  (function() {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?46bb57647c20df529318d9b0da5d25b5";
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+  })();
+</script>
 </head>
 <body>
-<div class="inner-center main content">
-  <div class="content-inside">
-    <!-- slogan start -->
-    <div class="logo-box">
-      <div class="logo-left">
-        <img src="./static/img/logo.gif" alt="logo">
-      </div>
-      <div class="logo-right">
-        <span id="showGreet"></span>
-      </div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./" aria-label="dh.mooney.cc 网址导航">
+      <span class="brand-mark" aria-hidden="true"><span class="mono">dh</span></span>
+      <span class="brand-text">
+        <span class="brand-domain"><span class="b-dh">dh</span><span class="b-sep">.</span>mooney<span class="b-sep">.</span>cc</span>
+        <small>网址导航</small>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span class="greet" id="greet">
+        <span class="dot"></span><span class="txt">晚上好，欢迎回来</span>
+      </span>
+      <div class="clock" id="clock" aria-live="off"></div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换主题">
+        <span class="i-sun" id="themeIconSun"></span>
+        <span class="i-moon" id="themeIconMoon"></span>
+      </button>
     </div>
-    <!-- slogan end -->
-    
-    <!-- 搜索框 start -->
-    <div id="search_form" class="search-section"target="_blank">
-      <div class="search-left">
-        <div id="search_logo" data-type="baidu" class="search-logo"></div>
-        <div class="input-wrap">
-          <input id="search_keyword"
-                class="search-input"
-                name="keyword"
-                maxlength="100"
-                autocomplete="off"
-                type="text"
-				placeholder="">
-          <div class="clear-keyword" id="clear_keyword" title="清空">x</div>
-        </div>
-        <!--  搜索引擎 start  -->
-        <ul id="search_methods" class="search-methods">
-          <li data-type="google" class="search-item google">谷歌</li>
-          <li data-type="baidu" class="search-item baidu">百度</li>
-          <li data-type="bing" class="search-item bing">必应</li>
-          <li data-type="so" class="search-item so">360搜索</li>
-          <li data-type="sogou" class="search-item sogou">搜狗</li>
-        </ul>
-        <!--  搜索引擎 end  -->
-        <!--  搜索结果 start -->
-        <ul id="search_result" class="search-result">
-          <!--<li class="result-item"></li>-->
-        </ul>
-        <!--  搜索结果 end -->
-      </div>
-      <input class="search-submit" value="搜索" id="search_submit" type="submit">
-    </div>
-    <!-- 搜索框 end -->
-    
-    <!-- 导航地址 start -->
-    <div class="nav-content">
-      <div class="jj-list">
-        <div class="jj-list-tit">奔驰销售网址</div>
-        <ul class="jj-list-con">
-          <li><a href="https://otr.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">OTR+</a></li>
-          <li><a href="https://china-portal.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">星播客MBB</a></li>
-		  <li><a href="https://otl-cn.i.mercedes-benz.com/" class="jj-list-link" target="_blank">星平台OTL</a></li>
-          <li><a href="https://mmcr-cn.i.mercedes-benz.com/fastlane/" class="jj-list-link" target="_blank">MMCR</a></li>
-          <li><a href="https://rnr.mercedes-benz.com.cn/authLogin" class="jj-list-link" target="_blank">实名认证</a></li>
-		  <li><a href="https://rnr.mercedes-benz.com.cn/manage/home" class="jj-list-link" target="_blank">实名认证后台</a></li>
-		  <li><a href="https://oasis.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">OASIS</a></li>
-          <li><a href="https://mbfs-jinrongtong-prod.mercedes-benz-finance.com.cn/desktop/workqueue/" class="jj-list-link" target="_blank">金融通</a></li>
-		  <li><a href="https://dss.mercedes-benz-finance.com.cn/#/dss-website/home" class="jj-list-link" target="_blank">金融DSS</a></li>
-          <li><a href="https://nbiscloud.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">NBISCloud</a></li>
-          <li><a href="https://cesar.i.mercedes-benz.com/modern-dfe/#/home/home" class="jj-list-link" target="_blank">MDFE(CESAR)</a></li>
-		  <li><a href="https://swt-dfe-pacn.mercedes-benz.com/new-dfe/index-oidc.html" class="jj-list-link" target="_blank">福建奔驰DFE</a></li>
-		  <li><a href="https://iht-cn.mercedes-benz.com.cn/iht/openid/auth?state=pc" class="jj-list-link" target="_blank">内训师管理平台</a></li>
-		  <li><a href="https://estore.mercedes-benz.com.cn/estore-admin/auth/system/login" class="jj-list-link" target="_blank">官方认证二手车</a></li>
-		  <li><a href="https://productwiki.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">产品词条</a></li>
-		  <li><a href="https://soo.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">SOO</a></li>
-		  <li><a href="https://bvms.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">BVMS</a></li>
-        </ul>
-      </div>
-      <div class="jj-list">
-        <div class="jj-list-tit">奔驰售后网址</div>
-        <ul class="jj-list-con">
-          <li><a href="https://otr.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">OTR+</a></li>
-          <li><a href="https://china-portal.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">星播客MBB</a></li>
-          <li><a href="https://otl-cn.i.mercedes-benz.com/" class="jj-list-link" target="_blank">星平台OTL</a></li>
-		  <li><a href="https://xentry.mercedes-benz.com/home/" class="jj-list-link" target="_blank">XENTRY首页</a></li>
-		  <li><a href="https://dwp.xst.mercedes-benz.com/" class="jj-list-link" target="_blank">XENTRY支持</a></li>
-		  <li><a href="https://dcs.fujianbenz.com:9445/#/login?redirect=%2Fdashboard" class="jj-list-link" target="_blank">福建奔驰DCS</a></li>
-		  <li><a href="https://aspm.mercedes-benz.com.cn/#/login" class="jj-list-link" target="_blank">售后产品服务</a></li>
-		  <li><a href="https://cn-rks.mercedes-benz.com.cn/rks/#/welcome" class="jj-list-link" target="_blank">保修辅助系统</a></li>
-		  <li><a href="https://www.mercedes-benz.com.cn/recall-information.html#/detail" class="jj-list-link" target="_blank">车辆召回查询</a></li>
-		  <li><a href="https://eva-aftersales.mercedes-benz.com/evadrd/appstarter/start/index.jsp" class="jj-list-link" target="_blank">EVA</a></li>
-		  <li><a href="https://xentry.mercedes-benz.com/xhpi/ng/" class="jj-list-link" target="_blank">EPC</a></li>
-		  <li><a href="https://dalfsc.aftersales.mercedes-benz.com/sop" class="jj-list-link" target="_blank">SOP</a></li>
-		  <li><a href="https://odus.odus.i.mercedes-benz.com/odus3" class="jj-list-link" target="_blank">ODUS</a></li>
-		  <li><a href="https://retail-platform.i.mercedes-benz.com/" class="jj-list-link" target="_blank">Retail Platform</a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-        </ul>
-      </div>
-	  <div class="jj-list">
-        <div class="jj-list-tit">大兴汽车网址</div>
-        <ul class="jj-list-con">
-          <li><a href="http://oa.daihing.com:8122/" class="jj-list-link" target="_blank">大兴OA</a></li>
-		  <li><a href="http://218.17.29.162:17568/webroot/decision/login" class="jj-list-link" target="_blank">BI报表</a></li>
-		  <li><a href="http://183.62.230.242:6300/Account" class="jj-list-link" target="_blank">邦德系统</a></li>
-		  <li><a href="https://s.deliyun.cn/login" class="jj-list-link" target="_blank">商户打折平台</a></li>
-		  <li><a href="https://p.deliyun.cn/v/login" class="jj-list-link" target="_blank">道闸系统后台</a></li>
-		  <li><a href="http://auto.daihing.com:61182/new/login" class="jj-list-link" target="_blank">AutoX3-后台</a></li>
-		  <li><a href="https://dxqpsc.com/shopping" class="jj-list-link" target="_blank">大兴汽配-商城</a></li>
-		  <li><a href="https://console.dxqpsc.com/login" class="jj-list-link" target="_blank">大兴汽配管理后台</a></li>
-		  <li><a href="https://admin.cheduoh.com/#/login?redirect=%2Fsecond%2Fcar" class="jj-list-link" target="_blank">大兴宝管理后台</a></li>
-		  <li><a href="http://192.168.200.81:8122/" class="jj-list-link" target="_blank">OA内网(备用)</a></li>
-		  <li><a href="http://192.168.15.90:8075/webroot/decision/login" class="jj-list-link" target="_blank">BI内网(备用)</a></li>
-		  <li><a href="http://192.168.200.22:6300/Account?ReturnUrl=%2F" class="jj-list-link" target="_blank">邦德系统(备用)</a></li>
-		  <li><a href="https://m.longsky.com/login.aspx" class="jj-list-link" target="_blank">长远移动系统</a></li>
-		  <li><a href="https://tmcj.longsky.com/login.aspx" class="jj-list-link" target="_blank">长远透明车间</a></li>
-		  <li><a href="https://my.monyun.cn:57149/ytxc/#/login" class="jj-list-link" target="_blank">梦网短信平台</a></li>
-		  <li><a href="https://www.italent.cn" class="jj-list-link" target="_blank">eHR</a></li>
-        </ul>
-      </div>
-      <div class="jj-list">
-        <div class="jj-list-tit">奔驰其他网址</div>
-        <ul class="jj-list-con">
-		  <li><a href="https://china-portal.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">星播客MBB</a></li>
-          <li><a href="https://otl-cn.i.mercedes-benz.com/" class="jj-list-link" target="_blank">星平台OTL</a></li>
-		  <li><a href="https://digitalservices.mercedes-benz.com/" class="jj-list-link" target="_blank">数字化服务平台</a></li>
-		  <li><a href="https://alice.mercedes-benz.com/" class="jj-list-link" target="_blank">Alice</a></li>
-		  <li><a href="https://dsmp.mercedes-benz.com.cn/cdmsA/" class="jj-list-link" target="_blank">DSMP</a></li>
-		  <li><a href="https://dic-cn.i.mercedes-benz.com/" class="jj-list-link" target="_blank">DIC</a></li>
-		  <li><a href="https://mbbadge-iot.mlamp.cn/dashboard" class="jj-list-link" target="_blank">奔驰IOT</a></li>
-		  <li><a href="https://shield-cloud.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">ShieldCloud</a></li>
-		  <li><a href="https://estore.mercedes-benz.com.cn/estore-admin/auth/system/portal" class="jj-list-link" target="_blank">W2P</a></li>
-		  <li><a href="https://mercedes-benzonlineassessment.askform.cn/static/UserSys/custom/ddi_Evaluation/login/login.html" class="jj-list-link" target="_blank">TSC测评(员工)</a></li>
-		  <li><a href="https://china-portal.mercedes-benz.com.cn/tsc" class="jj-list-link" target="_blank">TSC测评(管理岗)</a></li>
-		  <li><a href="https://digitalservices.mercedes-benz.com/" class="jj-list-link" target="_blank">IT支持中心</a></li>
-		  <li><a href="https://accounting-homepage.mercedes-benz.com.cn/" class="jj-list-link" target="_blank">红字发票登记</a></li>
-		  <li><a href="https://daas.mercedes-benz-finance.com.cn/daas/" class="jj-list-link" target="_blank">DAAS</a></li>
-		  <li><a href="" class="jj-list-link" target="_blank">-</a></li>
-		  <li><a href="https://login.mercedes-benz.com/password/reset" class="jj-list-link" target="_blank">重置D8密码</a></li>
-		  <li><a href="https://login.mercedes-benz.com/password/cd/modify" class="jj-list-link" target="_blank">更改D8密码</a></li>
-		  <li><a href="https://login.mercedes-benz.com/password/mfa-settings" class="jj-list-link" target="_blank">修改D8绑定手机</a></li>
-        </ul>
-	  </div>
-	  <div class="jj-list">
-        <div class="jj-list-tit">APP下载</div>
-        <ul class="jj-list-con">
-		  <li><a href="https://download.pingidentity.com/public/PingID/android/PingID.apk" class="jj-list-link" target="_blank">PingID-安卓</a></li>
-		  <li><a href="https://apps.apple.com/cn/app/pingid/id891247102" class="jj-list-link" target="_blank">PingID-苹果</a></li>
-		  <li><a href="https://otr.mercedes-benz.com.cn/abm-distribution/" class="jj-list-link" target="_blank">OTR-APP</a></li>
-		  <li><a href="https://china-portal.mercedes-benz.com.cn/AppDownload/AndroidDownload" class="jj-list-link" target="_blank">星播客-安卓</a></li>
-		  <li><a href="https://china-portal.mercedes-benz.com.cn/AppDownload/IOSDownload" class="jj-list-link" target="_blank">星播客-苹果</a></li>
-		  <li><a href="http://oa.daihing.com:89/emdownload" class="jj-list-link" target="_blank">大兴OA客户端</a></li>
-		  <li><a href="https://h5cn.autox3.com/wxh5/load/tload.html" class="jj-list-link" target="_blank">AutoX3-安卓</a></li>
-		  <li><a href="https://apps.apple.com/cn/app/intelligent-technician/id1537717936" class="jj-list-link" target="_blank">AutoX3-苹果</a></li>
-		  <li><a href="https://mbfs-jinrongtong-prod.mercedes-benz-finance.com.cn/identity/go?s=9sZEmIiE" class="jj-list-link" target="_blank">奔驰金融通</a></li>
-		  <li><a href="https://www.fanruan.com/androidapp-v11" class="jj-list-link" target="_blank">BI报表-安卓</a></li>
-		  <li><a href="https://apps.apple.com/cn/app/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90v11/id1592053200" class="jj-list-link" target="_blank">BI报表-苹果</a></li>
-		  <li><a href="https://sj.qq.com/appdetail/com.tencent.authenticator?source=gamedetail" class="jj-list-link" target="_blank">腾讯身份验证器</a></li>
-		  <li><a href="https://openwebstart.com/download/" class="jj-list-link" target="_blank">OpenWebStart</a></li>
-		  <li><a href="https://emobile.weaver.com.cn/customer/EM7/produce.html" class="jj-list-link" target="_blank">EMobile7</a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-        </ul>
-	  </div>
-	  <div class="jj-list">
-        <div class="jj-list-tit">其他网址</div>
-        <ul class="jj-list-con">
-          <li><a href="https://www.gdzwfw.gov.cn/" class="jj-list-link" target="_blank">广东政务服务网</a></li>
-		  <li><a href="https://www.szsiq.com/" class="jj-list-link" target="_blank">深i企</a></li>
-		  <li><a href="https://gd.122.gov.cn/" class="jj-list-link" target="_blank">广东交管12123</a></li>
-		  <li><a href="https://inv-veri.chinatax.gov.cn/index.html" class="jj-list-link" target="_blank">增值税发票查验</a></li>
-		  <li><a href="https://page.kuaidadi.com/m/djbizlogin.html" class="jj-list-link" target="_blank">滴滴代驾商户</a></li>
-		  <li><a href="https://saas2.starcharge.com/newLogin" class="jj-list-link" target="_blank">星星充电商家</a></li>
-		  <li><a href="https://wl.jdl.com/login" class="jj-list-link" target="_blank">京东物流商家</a></li>
-		  <li><a href="https://buac.sf-express.com/login" class="jj-list-link" target="_blank">顺丰速运商家</a></li>
-		  <li><a href="https://www.boc.cn/" class="jj-list-link" target="_blank">中国银行</a></li>
-		  <li><a href="https://wx.mail.qq.com/" class="jj-list-link" target="_blank">QQ邮箱</a></li>
-		  <li><a href="https://exmail.qq.com/login" class="jj-list-link" target="_blank">腾讯企业邮</a></li>
-		  <li><a href="https://smart.mail.163.com/login.htm" class="jj-list-link" target="_blank">网易163邮箱</a></li>
-		  <li><a href="https://docs.qq.com/desktop" class="jj-list-link" target="_blank">腾讯文档</a></li>
-		  <li><a href="https://work.weixin.qq.com/wework_admin/frame" class="jj-list-link" target="_blank">企业微信后台</a></li>
-		  <li><a href="https://www.wjx.cn/" class="jj-list-link" target="_blank">问卷星</a></li>
-		  <li><a href="https://www.zhipin.com/web/user/" class="jj-list-link" target="_blank">BOSS直聘</a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-        </ul>
-      </div>
-	  <div class="jj-list">
-        <div class="jj-list-tit">AI工具</div>
-        <ul class="jj-list-con">
-          <li><a href="https://www.doubao.com" class="jj-list-link" target="_blank">豆包</a></li>
-		  <li><a href="https://chat.deepseek.com" class="jj-list-link" target="_blank">DeepSeek</a></li>
-		  <li><a href="https://chat.openai.com" class="jj-list-link" target="_blank">ChatGPT</a></li>
-		  <li><a href="https://yiyan.baidu.com" class="jj-list-link" target="_blank">文心一言</a></li>
-		  <li><a href="https://chat.qwen.ai" class="jj-list-link" target="_blank">通义千问</a></li>
-		  <li><a href="https://yuanbao.tencent.com" class="jj-list-link" target="_blank">腾讯元宝</a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-        </ul>
-      </div>
-	  <div class="jj-list">
-        <div class="jj-list-tit">软件下载</div>
-        <ul class="jj-list-con">
-          <li><a href="https://work.weixin.qq.com/#indexDownload" class="jj-list-link" target="_blank">企业微信下载</a></li>
-		  <li><a href="https://weixin.qq.com/" class="jj-list-link" target="_blank">微信下载</a></li>
-		  <li><a href="https://meeting.tencent.com/download/" class="jj-list-link" target="_blank">腾讯会议下载</a></li>
-		  <li><a href="https://www.microsoft.com/zh-cn/microsoft-teams/download-app" class="jj-list-link" target="_blank">微软Teams下载</a></li>
-		  <li><a href="https://www.wps.cn/" class="jj-list-link" target="_blank">WPS下载</a></li>
-		  <li><a href="https://sunlogin.oray.com/download" class="jj-list-link" target="_blank">向日葵远程下载</a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-        </ul>
-      </div>
-	  <div class="jj-list">
-        <div class="jj-list-tit">其他工具</div>
-        <ul class="jj-list-con">
-          <li><a href="https://www.lddgo.net/string/randompassword" class="jj-list-link" target="_blank">随机密码生成</a></li>
-		  <li><a href="https://www.ziqqq.com/zidian/" class="jj-list-link" target="_blank">新华字典</a></li>
-		  <li><a href="https://fanyi.baidu.com/mtpe-individual/transText#/" class="jj-list-link" target="_blank">百度翻译</a></li>
-		  <li><a href="https://www.sf-express.com/chn/sc/waybill/list" class="jj-list-link" target="_blank">顺丰运单查询</a></li>
-		  <li><a href="https://www.jdl.com/orderSearch/" class="jj-list-link" target="_blank">京东运单查询</a></li>
-		  <li><a href="https://10000.gd.cn/#/speed" class="jj-list-link" target="_blank">电信宽带测速平台</a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-		  <li><a href="" class="jj-list-link" target="_blank"> </a></li>
-        </ul>
-      </div>
-    </div>
-    <!-- 导航地址 end -->
   </div>
-</div>
-<footer class="inner-center footer content">
-	<p style="margin-top:10px;">
-		<div id="showTime" style="color:#8C8C8C;"></div>
-		<span style="color:#8C8C8C;">Copyright © 2026 Hosted by local-host-8080</span>
-		<a href="mailto:mooneyzw@foxmail.com" target="_blank" rel="noopener" title="Email">
-			<img src="./static/css/img/github.png" alt="Email" height="13" width="13">
-		</a>
-	</p>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>一个入口，<em>直达所有系统</em></h1>
+    <p class="hitokoto" id="hitokoto" aria-live="polite">
+      <span class="quote">“</span><span class="h-txt" id="hitokotoText"></span><span class="quote">”</span>
+      <span class="h-from" id="hitokotoFrom"></span>
+    </p>
+
+    <form class="searchbar" id="searchForm" role="search">
+      <span class="s-icon" id="searchIcon"></span>
+      <input id="q" type="text" placeholder="搜索入口：OA / BI / OTR+ / 发票 …" autocomplete="off" spellcheck="false" aria-label="搜索入口">
+      <a class="web-inline" id="webLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="在搜索引擎中搜索"></a>
+      <select class="engine" id="engine" aria-label="选择搜索引擎"></select>
+      <button class="search-btn" type="submit">
+        <span id="searchBtnIcon"></span>搜索
+      </button>
+    </form>
+
+    <div class="hint">
+      <kbd>/</kbd> 聚焦 <span class="sep">·</span>
+      <kbd>↑</kbd><kbd>↓</kbd> 选择 <span class="sep">·</span>
+      <kbd>Enter</kbd> 打开 <span class="sep">·</span>
+      <kbd>Esc</kbd> 清空 <span class="sep">·</span>
+      点 ☆ 收藏常用
+    </div>
+
+  </section>
+
+  <section class="strips wrap" aria-label="快捷入口">
+    <div class="strip" data-strip="fav">
+      <div class="strip-head">
+        <span id="favIcon"></span>
+        <span class="label">常用入口</span>
+        <span class="count" id="favCount"></span>
+      </div>
+      <div class="chips" id="favChips"></div>
+    </div>
+
+    <div class="strip" data-strip="recent" id="recentStrip" style="display:none">
+      <div class="strip-head">
+        <span id="recentIcon"></span>
+        <span class="label">最近访问</span>
+      </div>
+      <div class="chips" id="recentChips"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="catnav" id="catnav" aria-label="分类快捷导航"></nav>
+    <div class="section-head">
+      <h2>全部入口</h2>
+      <p class="grid-note">当前显示 <strong id="resultCount">0</strong> / <span id="totalInline">112</span> 个</p>
+    </div>
+  </div>
+
+  <div class="grid wrap" id="grid"></div>
+
+  <div class="empty wrap" id="empty">
+    <span class="e-icon" id="emptyIcon"></span>
+    <h3>没有找到匹配的入口</h3>
+    <p id="emptyText">换个关键词试试，或直接使用搜索引擎。</p>
+    <button id="emptyBtn" type="button">在百度中搜索</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner wrap">
+    <div class="footer-left">
+      <span>Copyright © 2026 Hosted by local-host-8080</span>
+      <a class="mail" id="mailLink" href="#" aria-label="联系管理员" title="联系管理员">
+        <span id="mailIcon"></span>
+      </a>
+    </div>
+    <span class="foot-note">收藏与访问记录仅保存在本机浏览器</span>
+  </div>
 </footer>
-<script src="./static/js/jquery.min.js"></script>
-<script src="./static/js/keyword.js"></script>
-<canvas id="particleCanvas"></canvas>
-<script src="./static/js/BGeffects.js"></script>
-<!--
-<script src="https://fastly.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/autoload.js"></script>
--->
-<script>
-	const searchInput = document.getElementById('search_keyword');
-	async function getHitokoto() {
-	  try {
-		const res = await fetch('https://v1.hitokoto.cn/');
-		const data = await res.json();
-		searchInput.placeholder = data.hitokoto;
-	  } catch (err) {
-		searchInput.placeholder = "输入心中期许，探索更多可能";
-	  }
-	}
-	getHitokoto();
-</script>
-<script>
-	function updateTime(){
-		const now = new Date();
-		const hour = now.getHours();
-		const weekArr = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
-		const weekShortArr = ["周日","周一","周二","周三","周四","周五","周六"];
-		const weekFull = weekArr[now.getDay()];
-		const weekShort = weekShortArr[now.getDay()];
 
-		let greet = "";
-		if (hour >= 5 && hour < 9) {
-			greet = "早上好";
-		} else if (hour >=9 && hour <12) {
-			greet = "上午好";
-		} else if (hour >=12 && hour <14) {
-			greet = "中午了";
-		} else if (hour >=14 && hour <18) {
-			greet = "下午了";
-		} else if (hour >=18 && hour <23) {
-			greet = "晚上好";
-		} else {
-			greet = "夜深了";
-		}
+<noscript>
+  <p style="max-width:640px;margin:24px auto;text-align:center;color:#7b8798;">
+    导航入口需要 JavaScript 渲染，请开启后刷新页面。
+  </p>
+</noscript>
 
-		const timeStr = now.getFullYear() + "-"
-			+ String(now.getMonth()+1).padStart(2,'0') + "-"
-			+ String(now.getDate()).padStart(2,'0') + " "
-			+ weekFull + " "
-			+ String(now.getHours()).padStart(2,'0') + ":"
-			+ String(now.getMinutes()).padStart(2,'0') + ":"
-			+ String(now.getSeconds()).padStart(2,'0');
-
-		const greetStr = greet + " 『 " + weekShort + " "
-			+ String(now.getHours()).padStart(2,'0') + ":"
-			+ String(now.getMinutes()).padStart(2,'0') + " 』";
-
-		document.getElementById("showTime").innerText = timeStr;
-		document.getElementById("showGreet").innerText = greetStr;
-	}
-	updateTime();
-	setInterval(updateTime, 1000);
-</script>
-<script>
-console.log(`
-  Hey，我的朋友：
-  
-  (◕‿◕)ゞ
-  
-  欢迎打开控制台，好奇心值得鼓励！
-`);
-console.log("%c> Welcome to mooney.cc", "color:#888;");
-console.log("%c> 服务器运行正常，无告警 ✅", "color:#42b983;");
-console.log("%c> 不要在此粘贴来路不明代码哦！", "color:#ff4d4f;");
-</script>
+<script src="static/js/data.js"></script>
+<script src="static/js/app.js"></script>
 </body>
 </html>
